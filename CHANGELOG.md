@@ -1,5 +1,9 @@
 # Changelog
 
+## "Watch out for" plays every time you return to it (live, Nov 30, 2026)
+
+- The wobble and glow used to play once per visit. They now play each time the card scrolls back into view, from above or below, and the card rests while you stay on it.
+
 ## A more noticeable "Watch out for" (live, Nov 30, 2026)
 
 - The single swell was too easy to miss. The card now wobbles gently from side to side for about three and a half seconds, each swing smaller than the last, with an amber glow behind it that rises and fades. It still happens once, and stays still on devices set to reduce motion.

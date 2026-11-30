@@ -286,8 +286,9 @@ function ResultView({
 /**
  * "Watch out for": the warnings a person most needs to see. When the card
  * scrolls into view it wobbles gently for a few seconds with an amber glow
- * behind it, then settles, once, so the eye lands on it. It does not repeat, and it stays still for people who ask
- * their device for less motion.
+ * behind it, then settles, so the eye lands on it. It plays again each time
+ * the person scrolls back to it, and stays still for people who ask their
+ * device for less motion.
  */
 function WatchOut({ items }: { items: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -295,20 +296,20 @@ function WatchOut({ items }: { items: string[] }) {
 
   useEffect(() => {
     const card = ref.current;
-    if (!card || seen || typeof IntersectionObserver === "undefined") return;
-    // Wait until most of the card is on screen, so the movement is not missed at the edge.
+    if (!card || typeof IntersectionObserver === "undefined") return;
+    // It plays when most of the card is on screen, so the movement is not missed at the
+    // edge. Once the card has scrolled fully out of view it is ready to play again, so
+    // it plays every time the person comes back to it, and rests while they stay.
     const watch = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setSeen(true);
-          watch.disconnect();
-        }
+        if (entry.intersectionRatio >= 0.6) setSeen(true);
+        else if (!entry.isIntersecting) setSeen(false);
       },
-      { threshold: 0.6 },
+      { threshold: [0, 0.6] },
     );
     watch.observe(card);
     return () => watch.disconnect();
-  }, [seen]);
+  }, []);
 
   return (
     <div className={`card warn watch${seen ? " noticed" : ""}`} ref={ref}>
