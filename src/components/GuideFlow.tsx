@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AskGrown } from "./AskGrown";
 import { daysUntil, resolve, visibleQuestions, type Answers, type Result } from "@/engine";
 import Link from "next/link";
@@ -249,24 +249,7 @@ function ResultView({
         </div>
       )}
 
-      {r.watchOut.length > 0 && (
-        <div className="card warn">
-          <h2 className="label">Watch out for</h2>
-          <p className="tight" style={{ fontWeight: 600 }}>
-            {r.watchOut[0]}
-          </p>
-          {r.watchOut.length > 1 && (
-            <details>
-              <summary>{r.watchOut.length - 1} more to know</summary>
-              <ul>
-                {r.watchOut.slice(1).map((w) => (
-                  <li key={w}>{w}</li>
-                ))}
-              </ul>
-            </details>
-          )}
-        </div>
-      )}
+      {r.watchOut.length > 0 && <WatchOut items={r.watchOut} />}
 
       {ask(r.faq)}
 
@@ -297,6 +280,59 @@ function ResultView({
         </button>
       </div>
     </>
+  );
+}
+
+/**
+ * "Watch out for": the warnings a person most needs to see. When the card
+ * scrolls into view it swells a little, glows, and settles back, once, so the
+ * eye lands on it. It does not repeat, and it stays still for people who ask
+ * their device for less motion.
+ */
+function WatchOut({ items }: { items: string[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
+
+  useEffect(() => {
+    const card = ref.current;
+    if (!card || seen || typeof IntersectionObserver === "undefined") return;
+    // Wait until most of the card is on screen, so the movement is not missed at the edge.
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setSeen(true);
+          watch.disconnect();
+        }
+      },
+      { threshold: 0.6 },
+    );
+    watch.observe(card);
+    return () => watch.disconnect();
+  }, [seen]);
+
+  return (
+    <div className={`card warn watch${seen ? " noticed" : ""}`} ref={ref}>
+      <h2 className="label">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 3 2.5 20h19L12 3z" />
+          <path d="M12 10v4.5M12 17.5v.01" />
+        </svg>
+        Watch out for
+      </h2>
+      <p className="tight" style={{ fontWeight: 600 }}>
+        {items[0]}
+      </p>
+      {items.length > 1 && (
+        <details>
+          <summary>{items.length - 1} more to know</summary>
+          <ul>
+            {items.slice(1).map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </div>
   );
 }
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## "Watch out for" now draws the eye (live, Nov 30, 2026)
+
+- In both guides, the "Watch out for" card has a warning sign beside its heading. When the card scrolls into view it swells slightly, glows amber, and settles back, once, over about two seconds.
+- It does not repeat while you stay on that plan, and it stays still on devices set to reduce motion.
+
 ## The background takes each category's colour (live, Nov 30, 2026)
 
 - The glowing horizon and the drifting lights now change colour with the category: blue on the home page and in Car, green in Housing, rose in Health, gold in Money. The colour fades over about a second and a half as you move between them.
