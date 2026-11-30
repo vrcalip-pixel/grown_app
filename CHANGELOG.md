@@ -1,5 +1,9 @@
 # Changelog
 
+## A more noticeable "Watch out for" (live, Nov 30, 2026)
+
+- The single swell was too easy to miss. The card now wobbles gently from side to side for about three and a half seconds, each swing smaller than the last, with an amber glow behind it that rises and fades. It still happens once, and stays still on devices set to reduce motion.
+
 ## "Watch out for" now draws the eye (live, Nov 30, 2026)
 
 - In both guides, the "Watch out for" card has a warning sign beside its heading. When the card scrolls into view it swells slightly, glows amber, and settles back, once, over about two seconds.

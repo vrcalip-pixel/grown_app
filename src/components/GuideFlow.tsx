@@ -285,8 +285,8 @@ function ResultView({
 
 /**
  * "Watch out for": the warnings a person most needs to see. When the card
- * scrolls into view it swells a little, glows, and settles back, once, so the
- * eye lands on it. It does not repeat, and it stays still for people who ask
+ * scrolls into view it wobbles gently for a few seconds with an amber glow
+ * behind it, then settles, once, so the eye lands on it. It does not repeat, and it stays still for people who ask
  * their device for less motion.
  */
 function WatchOut({ items }: { items: string[] }) {
