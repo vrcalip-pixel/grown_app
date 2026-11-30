@@ -31,8 +31,15 @@ interface Ember {
   flicker: number;
 }
 
-// Cool blues, to match the horizon. (They were fire-orange until Nov 26, 2026.)
-const TONES = ["120,196,250", "78,160,228", "196,232,255"];
+// The lights take the colour of the category the person is in (see Scene.tsx). Blue is the home colour.
+const SCENE_TONES: Record<string, string[]> = {
+  home: ["120,196,250", "78,160,228", "196,232,255"],
+  car: ["120,180,222", "80,140,190", "196,226,246"],
+  housing: ["130,220,180", "90,180,140", "200,245,222"],
+  health: ["240,160,172", "210,120,135", "255,215,222"],
+  money: ["245,200,120", "215,165,85", "255,232,180"],
+};
+const TONES = SCENE_TONES.home;
 
 /** A soft glowing dot, drawn once per colour and then stamped for every ember. */
 function sprite(rgb: string): HTMLCanvasElement {
@@ -58,7 +65,13 @@ export function Embers() {
     if (!canvas || !ctx) return;
 
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const sprites = TONES.map(sprite);
+    const tonesNow = () => SCENE_TONES[document.documentElement.dataset.scene ?? "home"] ?? TONES;
+    let sprites = tonesNow().map(sprite);
+    // When the person moves to another category, the lights change colour with the horizon.
+    const sceneWatch = new MutationObserver(() => {
+      sprites = tonesNow().map(sprite);
+    });
+    sceneWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-scene"] });
     let w = 0;
     let h = 0;
     let embers: Ember[] = [];
@@ -139,7 +152,10 @@ export function Embers() {
 
     if (calm) {
       draw(0);
-      return () => window.removeEventListener("resize", resize);
+      return () => {
+        sceneWatch.disconnect();
+        window.removeEventListener("resize", resize);
+      };
     }
 
     let frame = 0;
@@ -161,6 +177,7 @@ export function Embers() {
     document.addEventListener("visibilitychange", onVisible);
 
     return () => {
+      sceneWatch.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisible);

@@ -3,6 +3,7 @@ import { Manrope } from "next/font/google";
 import { CardTransitions } from "@/components/CardTransitions";
 import { Embers } from "@/components/Embers";
 import { Haptics } from "@/components/Haptics";
+import { Scene } from "@/components/Scene";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <span className="horizon" />
         </div>
         <Haptics />
+        <Scene />
         <CardTransitions />
         <LanguageProvider>
           <SiteHeader />

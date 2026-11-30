@@ -1,5 +1,11 @@
 # Changelog
 
+## The background takes each category's colour (live, Nov 30, 2026)
+
+- The glowing horizon and the drifting lights now change colour with the category: blue on the home page and in Car, green in Housing, rose in Health, gold in Money. The colour fades over about a second and a half as you move between them.
+- Each colour matches that category's icon, so the background itself tells a person where they are.
+- The tones are soft and dusky on purpose, so the warm ones (rose, gold) do not read as an alarm.
+
 ## iPhone home-screen icon made more reliable (live, Nov 27, 2026)
 
 - An iPhone showed a plain letter E in place of the app icon. The page was already pointing to the icon correctly, so the likeliest cause was the phone using a copy of the page saved before the icon existed. As a safeguard, the icon is now also served at the two fixed addresses iPhones check on their own.
